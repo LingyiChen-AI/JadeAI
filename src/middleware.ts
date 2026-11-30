@@ -6,9 +6,14 @@ const intlMiddleware = createMiddleware(routing);
 
 // Public paths that don't require authentication (relative to locale prefix)
 const PUBLIC_PATHS = [
-  '/',        // Landing page
-  '/login',   // Login page
-  '/share',   // Public share links
+  '/',               // Landing page
+  '/login',          // Login page
+  '/share',          // Public share links
+  '/templates',      // Template gallery & programmatic SEO template detail pages
+  '/blog',           // Bilingual SEO blog
+  '/linkedin-photo', // AI LinkedIn headshot tool (BYOK, works without account)
+  '/privacy',        // Privacy policy
+  '/terms',          // Terms of service
 ];
 
 function isPublicPath(pathname: string): boolean {

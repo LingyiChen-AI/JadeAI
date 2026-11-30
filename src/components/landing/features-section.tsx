@@ -535,6 +535,32 @@ export function FeaturesSection() {
             ))}
           </div>
         </div>
+
+        {/* All-features scannable & SEO-crawlable overview grid */}
+        <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {FEATURES.map(({ key, icon: Icon }, i) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => handleTabClick(i)}
+              className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${
+                i === active
+                  ? 'border-brand/60 bg-brand-muted/30 shadow-sm dark:bg-brand-muted/20'
+                  : 'border-zinc-200 bg-white hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <Icon className="h-4 w-4 shrink-0 text-brand" />
+                <h3 className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                  {t(`${key}.title`)}
+                </h3>
+              </div>
+              <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                {t(`${key}.description`)}
+              </p>
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

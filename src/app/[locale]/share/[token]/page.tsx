@@ -1,17 +1,19 @@
 'use client';
 
 import { use, useState, useEffect, useCallback } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { ResumePreview } from '@/components/preview/resume-preview';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Loader2, Lock, FileX2 } from 'lucide-react';
+import { ArrowRight, Loader2, Lock, FileX2, Sparkles } from 'lucide-react';
 import { Link } from '@/i18n/routing';
 import type { Resume } from '@/types/resume';
 
 export default function SharePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
   const t = useTranslations('publicView');
+  const locale = useLocale();
+  const isZh = locale === 'zh';
 
   const [resume, setResume] = useState<Resume | null>(null);
   const [loading, setLoading] = useState(true);
@@ -155,22 +157,47 @@ export default function SharePage({ params }: { params: Promise<{ token: string 
         {/* Top bar */}
         <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-zinc-200 bg-white px-4 py-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="shrink-0 text-sm font-semibold text-brand">JadeAI</span>
+            <Link href="/" className="shrink-0 text-sm font-semibold text-brand hover:underline">
+              JadeAI
+            </Link>
             <span className="shrink-0 text-xs text-zinc-400">|</span>
             <span className="truncate text-sm text-zinc-600 dark:text-zinc-400">{resume.title}</span>
           </div>
-          <Link
-            href="/dashboard"
-            className="shrink-0 text-sm font-medium text-brand hover:text-brand"
-          >
-            {t('viewOnJadeAI')}
-          </Link>
+          <Button asChild size="sm" className="shrink-0 bg-brand text-white hover:bg-brand-hover">
+            <Link href="/templates">
+              <Sparkles className="mr-1.5 h-3.5 w-3.5" />
+              {isZh ? '免费制作同款简历' : 'Create Free Resume'}
+            </Link>
+          </Button>
         </div>
 
         {/* Resume preview */}
-        <div className="mx-auto max-w-4xl px-4">
-          <div className="border border-zinc-200 bg-white shadow-lg overflow-hidden dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="mx-auto max-w-4xl px-4 py-6">
+          <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900">
             <ResumePreview resume={resume} />
+          </div>
+
+          {/* Viral conversion footer */}
+          <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white px-5 py-4 text-center sm:flex-row sm:text-left dark:border-zinc-800 dark:bg-zinc-900">
+            <div>
+              <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                {isZh
+                  ? '这份简历由 JadeAI 免费生成（50+ 专业 ATS 模板 · 无水印导出）'
+                  : 'Built with JadeAI — Free Open-Source AI Resume Builder'}
+              </p>
+              <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
+                {isZh
+                  ? '支持 AI 润色、JD 匹配评分、模拟面试与高清 PDF / Word 导出'
+                  : '50+ ATS-friendly templates, AI writing copilot, mock interviews & watermark-free PDF/DOCX export.'}
+              </p>
+            </div>
+            <Link
+              href="/templates"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+            >
+              {isZh ? '免费做一份我的简历' : 'Build Yours Free'}
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </div>

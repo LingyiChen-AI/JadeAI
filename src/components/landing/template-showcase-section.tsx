@@ -1,120 +1,80 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { ResumePreview } from '@/components/preview/resume-preview';
-import type { Resume } from '@/types/resume';
+import { buildMockResume } from '@/lib/mock-resume';
+import { TEMPLATE_SEO_MAP } from '@/lib/template-seo';
+import type { Template } from '@/lib/constants';
+import type { Locale } from '@/i18n/config';
 
-const FEATURED_TEMPLATES = [
+const FEATURED_TEMPLATES: { id: Template; labelKey: string }[] = [
+  { id: 'ats', labelKey: 'dashboard.templateAts' },
   { id: 'modern', labelKey: 'dashboard.templateModern' },
-  { id: 'creative', labelKey: 'dashboard.templateCreative' },
+  { id: 'developer', labelKey: 'dashboard.templateDeveloper' },
+  { id: 'minimal', labelKey: 'dashboard.templateMinimal' },
   { id: 'two-column', labelKey: 'dashboard.templateTwoColumn' },
-  { id: 'elegant', labelKey: 'dashboard.templateElegant' },
-] as const;
+  { id: 'executive', labelKey: 'dashboard.templateExecutive' },
+  { id: 'finance', labelKey: 'dashboard.templateFinance' },
+  { id: 'creative', labelKey: 'dashboard.templateCreative' },
+];
 
-// Stable date to avoid SSR/client hydration mismatch
-const MOCK_DATE = new Date('2025-01-01T00:00:00Z');
-
-function buildMockResume(template: string): Resume {
-  return ({
-    id: 'mock',
-    userId: 'mock',
-    title: 'Sample Resume',
-    template,
-    themeConfig: {
-      primaryColor: '#1a1a1a',
-      accentColor: '#3b82f6',
-      fontFamily: 'Inter',
-      fontSize: 'medium',
-      lineSpacing: 1.5,
-      margin: { top: 20, right: 20, bottom: 20, left: 20 },
-      sectionSpacing: 16,
-    },
-    isDefault: false,
-    language: 'en',
-    sections: [
-      {
-        id: 's1', resumeId: 'mock', type: 'personal_info', title: 'Personal Info', sortOrder: 0, visible: true,
-        content: {
-          fullName: 'Alex Chen', jobTitle: 'Senior Software Engineer',
-          email: 'alex@example.com', phone: '+1 (555) 123-4567',
-          location: 'San Francisco, CA', website: 'https://alexchen.dev',
-          linkedin: 'linkedin.com/in/alexchen', github: 'github.com/alexchen',
-        },
-        createdAt: MOCK_DATE, updatedAt: MOCK_DATE,
-      },
-      {
-        id: 's2', resumeId: 'mock', type: 'summary', title: 'Summary', sortOrder: 1, visible: true,
-        content: { text: 'Full-stack engineer with 8+ years of experience building scalable web applications. Passionate about clean architecture, developer experience, and mentoring teams.' },
-        createdAt: MOCK_DATE, updatedAt: MOCK_DATE,
-      },
-      {
-        id: 's3', resumeId: 'mock', type: 'work_experience', title: 'Work Experience', sortOrder: 2, visible: true,
-        content: {
-          items: [
-            { id: 'w1', company: 'TechCorp Inc.', position: 'Senior Software Engineer', location: 'San Francisco, CA', startDate: '2021-03', endDate: null, current: true, description: 'Led a team of 6 engineers building the next-gen analytics platform.', highlights: ['Reduced page load time by 40% through code splitting and lazy loading', 'Designed microservices architecture serving 2M+ daily active users'] },
-            { id: 'w2', company: 'StartupXYZ', position: 'Software Engineer', location: 'Remote', startDate: '2018-06', endDate: '2021-02', current: false, description: 'Built core product features from 0 to 1.', highlights: ['Implemented real-time collaboration features using WebSockets', 'Improved CI/CD pipeline reducing deployment time by 60%'] },
-          ],
-        },
-        createdAt: MOCK_DATE, updatedAt: MOCK_DATE,
-      },
-      {
-        id: 's4', resumeId: 'mock', type: 'education', title: 'Education', sortOrder: 3, visible: true,
-        content: {
-          items: [{ id: 'e1', institution: 'University of California, Berkeley', degree: 'Bachelor of Science', field: 'Computer Science', location: 'Berkeley, CA', startDate: '2014-09', endDate: '2018-05', gpa: '3.8', highlights: ["Dean's List", 'ACM Programming Contest Finalist'] }],
-        },
-        createdAt: MOCK_DATE, updatedAt: MOCK_DATE,
-      },
-      {
-        id: 's5', resumeId: 'mock', type: 'skills', title: 'Skills', sortOrder: 4, visible: true,
-        content: {
-          categories: [
-            { id: 'sk1', name: 'Frontend', skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS'] },
-            { id: 'sk2', name: 'Backend', skills: ['Node.js', 'Python', 'PostgreSQL', 'Redis'] },
-            { id: 'sk3', name: 'DevOps', skills: ['Docker', 'AWS', 'CI/CD', 'Kubernetes'] },
-          ],
-        },
-        createdAt: MOCK_DATE, updatedAt: MOCK_DATE,
-      },
-      {
-        id: 's6', resumeId: 'mock', type: 'projects', title: 'Projects', sortOrder: 5, visible: true,
-        content: {
-          items: [{ id: 'p1', name: 'OpenSource CMS', url: 'https://github.com/alexchen/cms', description: 'A headless CMS built with Next.js and GraphQL.', technologies: ['Next.js', 'GraphQL', 'PostgreSQL'], highlights: ['1.2k+ GitHub stars', 'Used by 50+ companies'] }],
-        },
-        createdAt: MOCK_DATE, updatedAt: MOCK_DATE,
-      },
-    ],
-    createdAt: MOCK_DATE,
-    updatedAt: MOCK_DATE,
-  }) as Resume;
-}
-
-function TemplateCard({ template, label }: { template: string; label: string }) {
-  const mockResume = buildMockResume(template);
+function TemplateCard({
+  template,
+  label,
+  locale,
+}: {
+  template: Template;
+  label: string;
+  locale: Locale;
+}) {
+  const mockResume = buildMockResume(template, locale);
+  const profile = TEMPLATE_SEO_MAP[template];
+  const isZh = locale === 'zh';
 
   return (
-    <div className="group overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-zinc-200/50 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:shadow-zinc-900/50">
+    <Link
+      href={`/templates/${template}`}
+      className="group block overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-brand/50 hover:shadow-xl hover:shadow-zinc-200/50 dark:border-zinc-700 dark:bg-zinc-800 dark:hover:shadow-zinc-900/50"
+    >
       <div className="relative h-[320px] overflow-hidden bg-zinc-50 dark:bg-zinc-950">
         <div
           className="absolute left-1/2 top-1/2"
-          style={{ width: '794px', transform: 'translate(-50%, -50%) scale(0.28)', transformOrigin: 'center center' }}
+          style={{
+            width: '794px',
+            transform: 'translate(-50%, -50%) scale(0.28)',
+            transformOrigin: 'center center',
+          }}
         >
           <ResumePreview resume={mockResume} />
         </div>
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-center bg-gradient-to-t from-black/60 via-black/25 to-transparent p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-white shadow">
+            {isZh ? '查看与使用此模板' : 'Preview & Use Template'}
+            <ArrowRight className="h-3.5 w-3.5" />
+          </span>
+        </div>
       </div>
-      <div className="border-t border-zinc-100 px-4 py-3 dark:border-zinc-700">
-        <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
+      <div className="flex items-center justify-between border-t border-zinc-100 px-4 py-3 dark:border-zinc-700">
+        <p className="text-sm font-medium text-zinc-900 group-hover:text-brand dark:text-zinc-100">
           {label}
         </p>
+        {profile.atsScore === 'High' && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <CheckCircle2 className="h-3 w-3" />
+            ATS
+          </span>
+        )}
       </div>
-    </div>
+    </Link>
   );
 }
 
 export function TemplateShowcaseSection() {
   const t = useTranslations('landing.templates');
   const tGlobal = useTranslations();
+  const locale = (useLocale() === 'en' ? 'en' : 'zh') as Locale;
 
   return (
     <section
@@ -138,7 +98,7 @@ export function TemplateShowcaseSection() {
         >
           {FEATURED_TEMPLATES.map(({ id, labelKey }) => (
             <div key={id} className="w-[280px] flex-shrink-0 snap-center">
-              <TemplateCard template={id} label={tGlobal(labelKey)} />
+              <TemplateCard template={id} label={tGlobal(labelKey)} locale={locale} />
             </div>
           ))}
         </div>
@@ -146,14 +106,14 @@ export function TemplateShowcaseSection() {
         {/* Desktop grid */}
         <div className="hidden gap-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
           {FEATURED_TEMPLATES.map(({ id, labelKey }) => (
-            <TemplateCard key={id} template={id} label={tGlobal(labelKey)} />
+            <TemplateCard key={id} template={id} label={tGlobal(labelKey)} locale={locale} />
           ))}
         </div>
 
         <div className="mt-12 text-center">
           <Link
             href="/templates"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand dark:text-brand dark:hover:text-brand"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-hover"
           >
             {t('viewAll')}
             <ArrowRight className="h-4 w-4" />

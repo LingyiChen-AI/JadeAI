@@ -1,32 +1,48 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { Github } from 'lucide-react';
+import { GITHUB_REPO_URL } from '@/lib/seo';
 
 export function LandingFooter() {
   const t = useTranslations('landing.footer');
+  const locale = useLocale();
+  const isZh = locale === 'zh';
   const year = new Date().getFullYear();
 
-  const columns = [
+  const columns: {
+    title: string;
+    links: { label: string; href: string; external?: boolean }[];
+  }[] = [
     {
-      titleKey: 'product.title' as const,
+      title: t('product.title'),
       links: [
-        { key: 'product.features' as const, href: '#features' },
-        { key: 'product.templates' as const, href: '/templates' },
+        { label: t('product.templates'), href: '/templates' },
+        { label: isZh ? 'AI 模拟面试' : 'AI Mock Interview', href: '/interview' },
+        { label: isZh ? 'AI 职业照生成' : 'AI LinkedIn Headshot', href: '/linkedin-photo' },
+        { label: isZh ? 'AI 智能招聘' : 'AI Hiring Workbench', href: '/recruit' },
+        {
+          label: isZh ? '下载桌面客户端 (macOS/Win)' : 'Desktop App (macOS/Win)',
+          href: `${GITHUB_REPO_URL}/releases/latest`,
+          external: true,
+        },
       ],
     },
     {
-      titleKey: 'resources.title' as const,
+      title: t('resources.title'),
       links: [
-        { key: 'resources.resumeTips' as const, href: '#' },
-        { key: 'resources.examples' as const, href: '#' },
+        { label: t('resources.blog'), href: '/blog' },
+        { label: isZh ? 'ATS 简历模板' : 'ATS Resume Template', href: '/templates/ats' },
+        { label: isZh ? '程序员简历模板' : 'Developer Resume Template', href: '/templates/developer' },
+        { label: t('resources.resumeTips'), href: '/blog/ats-resume-guide-2026' },
       ],
     },
     {
-      titleKey: 'legal.title' as const,
+      title: t('legal.title'),
       links: [
-        { key: 'legal.privacy' as const, href: '#' },
-        { key: 'legal.terms' as const, href: '#' },
+        { label: t('legal.privacy'), href: '/privacy' },
+        { label: t('legal.terms'), href: '/terms' },
+        { label: 'GitHub Open Source', href: GITHUB_REPO_URL, external: true },
       ],
     },
   ];
@@ -40,13 +56,16 @@ export function LandingFooter() {
             <div className="sm:col-span-2 lg:col-span-1">
               <Image src="/logo.svg" alt="JadeAI" width={100} height={30} />
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-                AI-powered resume builder
+                {isZh
+                  ? '开源免费的 AI 智能简历生成器，50 套专业模板与无水印 PDF/DOCX 导出。'
+                  : 'Free open-source AI resume builder with 50+ ATS-friendly templates and watermark-free export.'}
               </p>
               <div className="mt-6 flex items-center gap-4">
                 <a
-                  href="https://github.com"
+                  href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="JadeAI GitHub Repository"
                   className="text-zinc-400 transition-colors hover:text-zinc-600 dark:text-zinc-500 dark:hover:text-zinc-300"
                 >
                   <Github className="h-5 w-5" />
@@ -80,26 +99,28 @@ export function LandingFooter() {
 
             {/* Link columns */}
             {columns.map((col) => (
-              <div key={col.titleKey}>
+              <div key={col.title}>
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  {t(col.titleKey)}
+                  {col.title}
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {col.links.map((link) => (
-                    <li key={link.key}>
-                      {link.href.startsWith('#') ? (
+                    <li key={link.href}>
+                      {link.external ? (
                         <a
                           href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className="block text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                         >
-                          {t(link.key)}
+                          {link.label}
                         </a>
                       ) : (
                         <Link
                           href={link.href}
                           className="block text-sm text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
                         >
-                          {t(link.key)}
+                          {link.label}
                         </Link>
                       )}
                     </li>

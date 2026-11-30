@@ -1,5 +1,27 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
+import { buildPageMetadata, normalizeLocale } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
+  const isZh = locale === 'zh';
+
+  return buildPageMetadata({
+    locale,
+    path: '/login',
+    title: isZh ? '登录' : 'Log In',
+    description: isZh
+      ? '登录 JadeAI 云端同步和管理你的简历。'
+      : 'Sign in to JadeAI to sync and manage your resumes.',
+    noIndex: true,
+  });
+}
 
 export default function AuthLayout({
   children,

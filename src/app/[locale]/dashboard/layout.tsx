@@ -1,4 +1,26 @@
+import type { Metadata } from 'next';
 import { Header } from '@/components/layout/header';
+import { buildPageMetadata, normalizeLocale } from '@/lib/seo';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale: rawLocale } = await params;
+  const locale = normalizeLocale(rawLocale);
+  const isZh = locale === 'zh';
+
+  return buildPageMetadata({
+    locale,
+    path: '/dashboard',
+    title: isZh ? '我的简历工作台' : 'My Resumes Dashboard',
+    description: isZh
+      ? '管理、编辑与导出你的全部 AI 简历。'
+      : 'Manage, edit, and export all your AI-powered resumes.',
+    noIndex: true,
+  });
+}
 
 export default function DashboardLayout({
   children,
