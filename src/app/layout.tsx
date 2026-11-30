@@ -16,10 +16,7 @@ if (process.env.BAIDU_SITE_VERIFICATION) {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${SITE_NAME} - Free Open-Source AI Resume Builder`,
-    template: `%s | ${SITE_NAME}`,
-  },
+  title: `${SITE_NAME} - Free Open-Source AI Resume Builder`,
   description:
     'Free open-source AI resume builder with 50+ ATS-friendly templates, drag-and-drop editor, JD match analyzer, AI mock interviews, and watermark-free PDF/DOCX export.',
   applicationName: SITE_NAME,

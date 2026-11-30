@@ -14,9 +14,7 @@ import {
 import { Link } from '@/i18n/routing';
 import { Button } from '@/components/ui/button';
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,

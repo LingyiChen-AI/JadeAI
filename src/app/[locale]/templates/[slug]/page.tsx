@@ -9,7 +9,6 @@ import {
   Layers,
   ShieldCheck,
 } from 'lucide-react';
-import { TEMPLATES } from '@/lib/constants';
 import {
   getRelatedTemplates,
   getTemplateFaqs,
@@ -29,9 +28,7 @@ import { Button } from '@/components/ui/button';
 import { ResumePreview } from '@/components/preview/resume-preview';
 import { UseTemplateButton } from '@/components/templates/use-template-button';
 
-export function generateStaticParams() {
-  return TEMPLATES.map((slug) => ({ slug }));
-}
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
