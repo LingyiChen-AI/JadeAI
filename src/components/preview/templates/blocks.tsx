@@ -41,7 +41,7 @@ export function BlocksTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && (
               <p className="mt-0.5 text-sm" style={{ color: '#787774' }}>{pi.jobTitle}</p>
             )}

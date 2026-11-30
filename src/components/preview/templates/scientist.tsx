@@ -26,9 +26,9 @@ export function ScientistTemplate({ resume }: { resume: Resume }) {
         {pi.avatar && (
           <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={56} className="mx-auto mb-3" style={{ border: `2px solid ${ACCENT}` }} />
         )}
-        <h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>
+        <div data-resume-h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>
           {pi.fullName || 'Your Name'}
-        </h1>
+        </div>
         {pi.jobTitle && (
           <p className="mt-1 text-sm italic" style={{ color: ACCENT }}>{pi.jobTitle}</p>
         )}

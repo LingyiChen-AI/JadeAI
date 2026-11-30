@@ -32,12 +32,12 @@ export function ArchitectTemplate({ resume }: { resume: Resume }) {
               <AvatarImage src={pi.avatar} size={64} avatarStyle={resume.themeConfig?.avatarStyle} className="shrink-0" style={{ border: `2px solid ${PRIMARY}` }} />
             )}
             <div>
-              <h1
+              <div data-resume-h1
                 className="text-2xl font-bold uppercase tracking-wider"
                 style={{ fontFamily: 'JetBrains Mono, Consolas, monospace', color: PRIMARY }}
               >
                 {pi.fullName || 'Your Name'}
-              </h1>
+              </div>
               {pi.jobTitle && (
                 <p className="mt-1 text-sm font-medium uppercase tracking-widest" style={{ color: ACCENT }}>
                   {pi.jobTitle}

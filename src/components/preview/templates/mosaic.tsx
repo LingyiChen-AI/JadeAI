@@ -54,7 +54,7 @@ export function MosaicTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div>
-            <h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-sm font-medium" style={{ color: TILE_COLORS[3] }}>{pi.jobTitle}</p>}
             {contacts.length > 0 && (
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-zinc-500">

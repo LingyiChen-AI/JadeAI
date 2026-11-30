@@ -44,15 +44,23 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   let lang = 'zh-CN';
+  let contentLang = 'zh-cn';
   try {
     const locale = await getLocale();
-    lang = locale === 'en' ? 'en' : 'zh-CN';
+    if (locale === 'en') {
+      lang = 'en';
+      contentLang = 'en-us';
+    }
   } catch {
     lang = 'zh-CN';
+    contentLang = 'zh-cn';
   }
 
   return (
     <html lang={lang} suppressHydrationWarning>
+      <head>
+        <meta httpEquiv="content-language" content={contentLang} />
+      </head>
       <body className={`${inter.variable} font-sans antialiased`}>
         <script
           dangerouslySetInnerHTML={{

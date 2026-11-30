@@ -37,9 +37,9 @@ export function AcademicTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div>
-            <h1 className="text-2xl font-bold text-zinc-900" style={{ letterSpacing: '0.02em' }}>
+            <div data-resume-h1 className="text-2xl font-bold text-zinc-900" style={{ letterSpacing: '0.02em' }}>
               {pi.fullName || 'Your Name'}
-            </h1>
+            </div>
             {pi.jobTitle && (
               <p className="mt-0.5 text-base text-zinc-700 italic">{pi.jobTitle}</p>
             )}

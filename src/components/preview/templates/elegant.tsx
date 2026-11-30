@@ -18,7 +18,7 @@ export function ElegantTemplate({ resume }: { resume: Resume }) {
         {pi.avatar && (
           <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} className="mx-auto mb-3" style={{ border: `2px solid ${GOLD}` }} />
         )}
-        <h1 className="text-3xl font-bold tracking-wide" style={{ color: '#2c2c2c' }}>{pi.fullName || 'Your Name'}</h1>
+        <div data-resume-h1 className="text-3xl font-bold tracking-wide" style={{ color: '#2c2c2c' }}>{pi.fullName || 'Your Name'}</div>
         {pi.jobTitle && <p className="mt-1 text-base tracking-widest text-zinc-500 uppercase">{pi.jobTitle}</p>}
         <div className="mx-auto mt-3 flex items-center justify-center gap-1">
           <div className="h-px flex-1 max-w-16" style={{ background: GOLD }} />

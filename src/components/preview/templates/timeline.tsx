@@ -19,7 +19,7 @@ export function TimelineTemplate({ resume }: { resume: Resume }) {
         {pi.avatar && (
           <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={72} className="mx-auto mb-3" style={{ border: `2px solid ${ACCENT}` }} />
         )}
-        <h1 className="text-2xl font-bold" style={{ color: BLUE_GRAY }}>{pi.fullName || 'Your Name'}</h1>
+        <div data-resume-h1 className="text-2xl font-bold" style={{ color: BLUE_GRAY }}>{pi.fullName || 'Your Name'}</div>
         {pi.jobTitle && <p className="mt-0.5 text-base" style={{ color: ACCENT }}>{pi.jobTitle}</p>}
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-sm text-zinc-500">
           {pi.age && <span>{pi.age}</span>}

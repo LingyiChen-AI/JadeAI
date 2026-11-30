@@ -58,7 +58,7 @@ export function CoderTemplate({ resume }: { resume: Resume }) {
               wrapperClassName="mx-auto mb-3 w-fit overflow-hidden"
             />
           )}
-          <h1 className="text-lg font-bold" style={{ color: GREEN }}>{pi.fullName || 'Your Name'}</h1>
+          <div data-resume-h1 className="text-lg font-bold" style={{ color: GREEN }}>{pi.fullName || 'Your Name'}</div>
           {pi.jobTitle && (
             <p className="mt-0.5 text-xs" style={{ color: BLUE }}>
               {'// '}{pi.jobTitle}

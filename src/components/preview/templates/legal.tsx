@@ -22,9 +22,9 @@ export function LegalTemplate({ resume }: { resume: Resume }) {
         {pi.avatar && (
           <AvatarImage src={pi.avatar} size={64} avatarStyle={resume.themeConfig?.avatarStyle} className="mx-auto mb-3" style={{ border: `2px solid ${PRIMARY}` }} />
         )}
-        <h1 className="text-2xl font-bold tracking-wide" style={{ color: PRIMARY }}>
+        <div data-resume-h1 className="text-2xl font-bold tracking-wide" style={{ color: PRIMARY }}>
           {pi.fullName || 'Your Name'}
-        </h1>
+        </div>
         {pi.jobTitle && (
           <p className="mt-1 text-sm italic" style={{ color: ACCENT }}>{pi.jobTitle}</p>
         )}

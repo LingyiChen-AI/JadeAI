@@ -36,7 +36,7 @@ export function AtsTemplate({ resume }: { resume: Resume }) {
           />
         )}
         <div className={pi.avatar ? '' : ''}>
-          <h1 className="text-2xl font-bold text-black">{pi.fullName || 'Your Name'}</h1>
+          <div data-resume-h1 className="text-2xl font-bold text-black">{pi.fullName || 'Your Name'}</div>
           {pi.jobTitle && <p className="mt-0.5 text-base text-zinc-800">{pi.jobTitle}</p>}
           {contacts.length > 0 && (
             <p className="mt-1 text-sm text-zinc-700">

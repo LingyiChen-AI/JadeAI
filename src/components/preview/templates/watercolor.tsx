@@ -45,9 +45,9 @@ export function WatercolorTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div>
-            <h1 className="text-3xl font-bold" style={{ color: PRIMARY }}>
+            <div data-resume-h1 className="text-3xl font-bold" style={{ color: PRIMARY }}>
               {pi.fullName || 'Your Name'}
-            </h1>
+            </div>
             {pi.jobTitle && (
               <p className="mt-1 text-sm font-medium" style={{ color: ACCENT }}>{pi.jobTitle}</p>
             )}

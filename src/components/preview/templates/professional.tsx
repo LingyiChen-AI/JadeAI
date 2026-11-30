@@ -32,9 +32,9 @@ export function ProfessionalTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={72} className="shrink-0" style={{ border: '2px solid #1e3a5f' }} />
           )}
           <div>
-            <h1 className="text-3xl font-bold tracking-wide" style={{ color: '#1e3a5f' }}>
+            <div data-resume-h1 className="text-3xl font-bold tracking-wide" style={{ color: '#1e3a5f' }}>
               {pi.fullName || 'Your Name'}
-            </h1>
+            </div>
             {pi.jobTitle && (
               <p className="mt-1 text-base font-light tracking-wider text-zinc-500 uppercase">
                 {pi.jobTitle}

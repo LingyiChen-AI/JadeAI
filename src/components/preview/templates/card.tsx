@@ -40,7 +40,7 @@ export function CardTemplate({ resume }: { resume: Resume }) {
             style={{ border: `3px solid ${ACCENT}` }}
           />
         )}
-        <h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</h1>
+        <div data-resume-h1 className="text-2xl font-bold" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</div>
         {pi.jobTitle && <p className="mt-1 text-sm font-medium" style={{ color: ACCENT }}>{pi.jobTitle}</p>}
         {(contacts.length > 0 || pi.linkedin || pi.github) && (
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3 text-xs text-zinc-500">

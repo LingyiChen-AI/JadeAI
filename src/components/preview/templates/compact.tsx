@@ -24,7 +24,7 @@ export function CompactTemplate({ resume }: { resume: Resume }) {
         <div className="flex items-center gap-3">
           {pi.avatar && <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={48} className="shrink-0" />}
           <div className="flex-1">
-            <h1 className="text-xl font-bold text-zinc-900">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-xl font-bold text-zinc-900">{pi.fullName || 'Your Name'}</div>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-zinc-500">
               {pi.jobTitle && <span className="font-medium text-zinc-700">{pi.jobTitle}</span>}
               {pi.age && <><span className="text-zinc-300">|</span><span>{pi.age}</span></>}

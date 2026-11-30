@@ -41,7 +41,7 @@ export function ArtisticTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} wrapperClassName="shrink-0 p-1" wrapperStyle={{ border: `3px dashed ${HIGHLIGHT}` }} />
           )}
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-extrabold tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && (
               <p className="mt-1 text-sm font-medium" style={{ color: HIGHLIGHT }}>{pi.jobTitle}</p>
             )}

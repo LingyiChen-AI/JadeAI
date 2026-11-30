@@ -29,7 +29,7 @@ export function DeveloperTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={64} className="shrink-0" />
           )}
           <div>
-            <h1 className="text-2xl font-bold" style={{ color: GREEN }}>{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold" style={{ color: GREEN }}>{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-0.5 text-sm" style={{ color: BLUE }}>{`// ${pi.jobTitle}`}</p>}
             <div className="mt-2 flex flex-wrap gap-3 text-xs text-zinc-400">
               {pi.age && <span>{pi.age}</span>}

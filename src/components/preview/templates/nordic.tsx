@@ -26,7 +26,7 @@ export function NordicTemplate({ resume }: { resume: Resume }) {
             style={{ border: `2px solid ${SLATE_400}` }}
           />
         )}
-        <h1 className="text-2xl font-light tracking-wide" style={{ color: SLATE_500 }}>{pi.fullName || 'Your Name'}</h1>
+        <div data-resume-h1 className="text-2xl font-light tracking-wide" style={{ color: SLATE_500 }}>{pi.fullName || 'Your Name'}</div>
         {pi.jobTitle && <p className="mt-1 text-sm font-light tracking-wider" style={{ color: SLATE_400 }}>{pi.jobTitle}</p>}
         <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs" style={{ color: SLATE_400 }}>
           {pi.age && <span>{pi.age}</span>}

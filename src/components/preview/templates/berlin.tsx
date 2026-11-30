@@ -42,7 +42,7 @@ export function BerlinTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} size={80} avatarStyle={resume.themeConfig?.avatarStyle} wrapperClassName="shrink-0 border-4 p-0.5" wrapperStyle={{ borderColor: YELLOW }} />
           )}
           <div>
-            <h1 className="text-3xl font-extrabold uppercase tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-extrabold uppercase tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-sm font-light tracking-wider" style={{ color: YELLOW }}>{pi.jobTitle}</p>}
             {contacts.length > 0 && (
               <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70">

@@ -44,9 +44,9 @@ export function NeonTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: CYAN, textShadow: `0 0 20px ${CYAN}60` }}>
+            <div data-resume-h1 className="text-3xl font-extrabold tracking-tight" style={{ color: CYAN, textShadow: `0 0 20px ${CYAN}60` }}>
               {pi.fullName || 'Your Name'}
-            </h1>
+            </div>
             {pi.jobTitle && (
               <p className="mt-1 text-sm font-medium" style={{ color: VIOLET, textShadow: `0 0 10px ${VIOLET}40` }}>
                 {pi.jobTitle}

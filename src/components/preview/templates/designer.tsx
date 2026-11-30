@@ -16,7 +16,7 @@ export function DesignerTemplate({ resume }: { resume: Resume }) {
       {/* Header - magazine style */}
       <div className="flex">
         <div className="flex-1 px-8 py-8">
-          <h1 className="text-4xl font-black tracking-tight text-black">{pi.fullName || 'Your Name'}</h1>
+          <div data-resume-h1 className="text-4xl font-black tracking-tight text-black">{pi.fullName || 'Your Name'}</div>
           {pi.jobTitle && <p className="mt-1 text-lg font-light" style={{ color: CORAL }}>{pi.jobTitle}</p>}
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-zinc-500">
             {pi.age && <span>{pi.age}</span>}

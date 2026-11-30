@@ -40,7 +40,7 @@ export function CreativeTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={96} className="shrink-0" wrapperClassName="shrink-0 p-0.5" wrapperStyle={{ border: '4px solid rgba(255,255,255,0.3)' }} />
           )}
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-extrabold tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && (
               <p className="mt-1 text-lg font-light text-white/80">{pi.jobTitle}</p>
             )}

@@ -28,7 +28,7 @@ export function MedicalTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div className="flex-1">
-            <h1 className="text-2xl font-bold" style={{ color: TEAL_800 }}>{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold" style={{ color: TEAL_800 }}>{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-sm font-medium" style={{ color: TEAL_500 }}>{pi.jobTitle}</p>}
             <div className="mt-2 flex flex-wrap gap-4 text-sm text-gray-500">
               {pi.age && <span>{pi.age}</span>}

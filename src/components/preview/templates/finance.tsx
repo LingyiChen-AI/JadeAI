@@ -27,7 +27,7 @@ export function FinanceTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div className="flex-1">
-            <h1 className="text-3xl font-bold tracking-tight text-white">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-bold tracking-tight text-white">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-base font-light" style={{ color: GOLD }}>{pi.jobTitle}</p>}
             <div className="mt-2 flex flex-wrap gap-4 text-sm text-slate-400">
               {pi.age && <span>{pi.age}</span>}

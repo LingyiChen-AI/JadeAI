@@ -25,7 +25,7 @@ export function EngineerTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={64} className="shrink-0" style={{ border: `2px solid ${ACCENT}` }} />
           )}
           <div className="flex-1">
-            <h1 className="text-2xl font-bold text-white">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold text-white">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && (
               <p className="mt-0.5 text-sm font-medium" style={{ color: ACCENT }}>{pi.jobTitle}</p>
             )}

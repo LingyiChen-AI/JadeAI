@@ -48,7 +48,7 @@ export function SidebarTemplate({ resume }: { resume: Resume }) {
               wrapperClassName="mx-auto mb-3 w-fit overflow-hidden"
             />
           )}
-          <h1 className="text-xl font-bold tracking-tight text-white">{pi.fullName || 'Your Name'}</h1>
+          <div data-resume-h1 className="text-xl font-bold tracking-tight text-white">{pi.fullName || 'Your Name'}</div>
           {pi.jobTitle && <p className="mt-1 text-sm font-light text-blue-200">{pi.jobTitle}</p>}
         </div>
 

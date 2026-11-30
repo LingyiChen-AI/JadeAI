@@ -31,7 +31,7 @@ export function ModernTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} className="border-2 border-white/10" wrapperClassName="shrink-0 p-[2px]" wrapperStyle={{ background: 'linear-gradient(135deg, #e94560, #0f3460)' }} />
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-bold tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && (
               <p className="mt-1.5 text-base font-light tracking-wide" style={{ color: '#e94560' }}>
                 {pi.jobTitle}

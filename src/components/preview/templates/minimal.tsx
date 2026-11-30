@@ -18,7 +18,7 @@ export function MinimalTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={48} className="shrink-0" />
           )}
           <div>
-            <h1 className="text-xl font-medium text-zinc-900">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-xl font-medium text-zinc-900">{pi.fullName || 'Your Name'}</div>
             <div className="mt-1 flex flex-wrap gap-3 text-sm text-zinc-500">
               {pi.jobTitle && <span>{pi.jobTitle}</span>}
               {pi.age && <span>{pi.age}</span>}

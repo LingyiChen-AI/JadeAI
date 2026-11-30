@@ -40,7 +40,7 @@ export function MetroTemplate({ resume }: { resume: Resume }) {
           />
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-extrabold uppercase tracking-tight" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</h1>
+          <div data-resume-h1 className="text-2xl font-extrabold uppercase tracking-tight" style={{ color: PRIMARY }}>{pi.fullName || 'Your Name'}</div>
           {pi.jobTitle && (
             <p className="mt-0.5 text-sm font-semibold" style={{ color: AMBER }}>{pi.jobTitle}</p>
           )}

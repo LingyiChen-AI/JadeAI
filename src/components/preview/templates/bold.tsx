@@ -30,7 +30,7 @@ export function BoldTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} className="shrink-0" style={{ border: '3px solid white' }} />
           )}
           <div>
-            <h1 className="text-4xl font-black tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-4xl font-black tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-lg font-light text-zinc-400">{pi.jobTitle}</p>}
           </div>
         </div>

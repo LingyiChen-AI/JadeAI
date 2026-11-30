@@ -30,7 +30,7 @@ export function ClassicTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={64} className="shrink-0" />
           )}
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-zinc-900">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold text-zinc-900">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-lg text-zinc-600">{pi.jobTitle}</p>}
           </div>
         </div>

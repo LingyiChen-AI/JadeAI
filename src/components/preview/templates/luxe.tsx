@@ -33,7 +33,7 @@ export function LuxeTemplate({ resume }: { resume: Resume }) {
           {pi.avatar && (
             <AvatarImage src={pi.avatar} size={80} avatarStyle={resume.themeConfig?.avatarStyle} className="mx-auto mb-3 border-2" style={{ borderColor: GOLD }} />
           )}
-          <h1 className="text-3xl font-bold tracking-wider uppercase" style={{ color: TEXT, letterSpacing: '0.15em' }}>{pi.fullName || 'Your Name'}</h1>
+          <div data-resume-h1 className="text-3xl font-bold tracking-wider uppercase" style={{ color: TEXT, letterSpacing: '0.15em' }}>{pi.fullName || 'Your Name'}</div>
           {pi.jobTitle && (
             <p className="mt-2 text-sm tracking-[0.2em] uppercase" style={{ color: GOLD }}>{pi.jobTitle}</p>
           )}

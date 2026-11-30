@@ -177,12 +177,14 @@ function buildThemeCSS(scopeId: string, theme: ThemeConfig, template: string): s
       font-size: ${fs.body} !important;
       line-height: ${theme.lineSpacing} !important;
     }
-    ${s} h1:not([style*="color"]) {
+    ${s} h1:not([style*="color"]),
+    ${s} [data-resume-h1]:not([style*="color"]) {
       color: ${theme.primaryColor} !important;
       font-size: ${fs.h1} !important;
       line-height: ${theme.lineSpacing} !important;
     }
-    ${s} h1[style*="color"] {
+    ${s} h1[style*="color"],
+    ${s} [data-resume-h1][style*="color"] {
       font-size: ${fs.h1} !important;
       line-height: ${theme.lineSpacing} !important;
     }
@@ -220,15 +222,19 @@ function buildThemeCSS(scopeId: string, theme: ThemeConfig, template: string): s
     }
     ${primaryIsDark ? `
     ${s} [style*="background"][style*="#"] h1:not([style*="color"]),
+    ${s} [style*="background"][style*="#"] [data-resume-h1]:not([style*="color"]),
     ${s} [style*="background"][style*="#"] h2:not([style*="color"]),
     ${s} [style*="background"][style*="#"] h3:not([style*="color"]),
     ${s} [style*="background"][style*="rgb"] h1:not([style*="color"]),
+    ${s} [style*="background"][style*="rgb"] [data-resume-h1]:not([style*="color"]),
     ${s} [style*="background"][style*="rgb"] h2:not([style*="color"]),
     ${s} [style*="background"][style*="rgb"] h3:not([style*="color"]),
     ${s} [style*="background"][style*="linear-gradient"] h1:not([style*="color"]),
+    ${s} [style*="background"][style*="linear-gradient"] [data-resume-h1]:not([style*="color"]),
     ${s} [style*="background"][style*="linear-gradient"] h2:not([style*="color"]),
     ${s} [style*="background"][style*="linear-gradient"] h3:not([style*="color"]),
     ${s} .bg-black h1:not([style*="color"]),
+    ${s} .bg-black [data-resume-h1]:not([style*="color"]),
     ${s} .bg-black h2:not([style*="color"]),
     ${s} .bg-black h3:not([style*="color"]) {
       color: #ffffff !important;

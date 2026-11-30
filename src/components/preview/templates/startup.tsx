@@ -22,7 +22,7 @@ export function StartupTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={72} className="shrink-0" style={{ border: '2px solid rgba(255,255,255,0.3)' }} />
           )}
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-extrabold tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-base font-light text-white/80">{pi.jobTitle}</p>}
             <div className="mt-2 flex flex-wrap gap-2 text-sm text-white/70">
               {pi.age && <span>{pi.age}</span>}

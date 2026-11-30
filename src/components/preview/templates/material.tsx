@@ -43,7 +43,7 @@ export function MaterialTemplate({ resume }: { resume: Resume }) {
             />
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold tracking-tight">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-bold tracking-tight">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && (
               <p className="mt-1 text-base font-light text-white/80">{pi.jobTitle}</p>
             )}

@@ -21,7 +21,7 @@ export function InfographicTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} className="shrink-0" style={{ border: '3px solid rgba(255,255,255,0.3)' }} />
           )}
           <div>
-            <h1 className="text-3xl font-bold text-white">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-3xl font-bold text-white">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-base text-white/70">{pi.jobTitle}</p>}
             <div className="mt-2 flex flex-wrap gap-3 text-sm text-white/60">
               {pi.age && <span>{pi.age}</span>}

@@ -36,9 +36,9 @@ export function MagazineTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} className="shrink-0" />
           )}
           <div>
-            <h1 className="text-4xl font-black uppercase tracking-tight" style={{ color: PRIMARY, letterSpacing: '-0.02em' }}>
+            <div data-resume-h1 className="text-4xl font-black uppercase tracking-tight" style={{ color: PRIMARY, letterSpacing: '-0.02em' }}>
               {pi.fullName || 'Your Name'}
-            </h1>
+            </div>
             {pi.jobTitle && (
               <p className="mt-1 text-sm font-medium uppercase tracking-widest" style={{ color: ACCENT }}>
                 {pi.jobTitle}

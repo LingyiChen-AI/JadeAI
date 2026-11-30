@@ -40,7 +40,7 @@ export function RibbonTemplate({ resume }: { resume: Resume }) {
             <AvatarImage src={pi.avatar} avatarStyle={resume.themeConfig?.avatarStyle} size={80} wrapperClassName="shrink-0 border-3 border-white/40 p-0.5" />
           )}
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">{pi.fullName || 'Your Name'}</h1>
+            <div data-resume-h1 className="text-2xl font-bold tracking-tight text-white">{pi.fullName || 'Your Name'}</div>
             {pi.jobTitle && <p className="mt-1 text-sm font-light text-red-100">{pi.jobTitle}</p>}
             {contacts.length > 0 && (
               <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-red-100/80">
