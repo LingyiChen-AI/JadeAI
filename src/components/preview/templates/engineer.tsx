@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type { Resume, PersonalInfoContent, SummaryContent, WorkExperienceContent, EducationContent, SkillsContent, ProjectsContent, CertificationsContent, LanguagesContent, CustomContent, GitHubContent } from '@/types/resume';
 import { AvatarImage } from '../avatar-image';
 import { degreeField, isSectionEmpty, md } from '../utils';
@@ -101,12 +103,10 @@ function EngineerSectionContent({ section, resume }: { section: any; resume: Res
                 <span className="text-sm font-bold" style={{ color: PRIMARY }}>{item.position}</span>
                 {item.company && <span className="text-sm font-medium" style={{ color: ACCENT }}> | {item.company}</span>}
               </div>
-              <span
+              {formatDateRange(item, resume.language, 'work_experience') && (<span
                 className="shrink-0 px-2 py-0.5 text-[10px] font-medium uppercase"
                 style={{ fontFamily: 'JetBrains Mono, Consolas, monospace', color: SECONDARY, backgroundColor: LIGHT_BG }}
-              >
-                {item.startDate} - {item.endDate || (item.current ? (resume.language === 'zh' ? '至今' : 'Present') : '')}
-              </span>
+              >{formatDateRange(item, resume.language, 'work_experience')}</span>)}
             </div>
             {item.description && <p className="mt-1 text-sm" style={{ color: BODY_TEXT }} dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (
@@ -151,12 +151,10 @@ function EngineerSectionContent({ section, resume }: { section: any; resume: Res
                 </span>
                 {item.institution && <span className="text-sm" style={{ color: SECONDARY }}> — {item.institution}</span>}
               </div>
-              <span
+              {formatDateRange(item, resume.language, 'education') && (<span
                 className="shrink-0 text-xs"
                 style={{ fontFamily: 'JetBrains Mono, Consolas, monospace', color: SECONDARY }}
-              >
-                {item.startDate} - {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-              </span>
+              >{formatDateRange(item, resume.language, 'education')}</span>)}
             </div>
             {item.gpa && <p className="text-xs" style={{ color: SECONDARY }}>GPA: {item.gpa}</p>}
             {item.highlights?.length > 0 && (
@@ -210,14 +208,10 @@ function EngineerSectionContent({ section, resume }: { section: any; resume: Res
           <div key={item.id}>
             <div className="flex items-baseline justify-between">
               <span className="text-sm font-bold" style={{ color: PRIMARY }}>{item.name}</span>
-              {item.startDate && (
-                <span
+              {formatDateRange(item, resume.language, 'projects') && (<span
                   className="shrink-0 text-xs"
                   style={{ fontFamily: 'JetBrains Mono, Consolas, monospace', color: SECONDARY }}
-                >
-                  {item.startDate} - {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-                </span>
-              )}
+                >{formatDateRange(item, resume.language, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-1 text-sm" style={{ color: BODY_TEXT }} dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (

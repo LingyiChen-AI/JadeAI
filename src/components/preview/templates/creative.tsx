@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type {
   Resume,
   PersonalInfoContent,
@@ -97,9 +99,7 @@ function CreativeSectionContent({ section, resume }: { section: any; resume: Res
             <div className="absolute left-0 top-0 h-full w-1 rounded-l-lg" style={{ background: GRADIENT }} />
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold text-zinc-800">{item.position}</h3>
-              <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white" style={{ background: PRIMARY }}>
-                {item.startDate} – {item.endDate || (item.current ? (resume.language === 'zh' ? '至今' : 'Present') : '')}
-              </span>
+              {formatDateRange(item, resume.language, 'work_experience') && (<span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white" style={{ background: PRIMARY }}>{formatDateRange(item, resume.language, 'work_experience')}</span>)}
             </div>
             {item.company && (
               <p className="text-sm font-medium" style={{ color: PRIMARY }}>
@@ -141,7 +141,7 @@ function CreativeSectionContent({ section, resume }: { section: any; resume: Res
           <div key={item.id} className="rounded-lg border border-zinc-100 p-4">
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold text-zinc-800">{item.institution}</h3>
-              <span className="text-xs text-zinc-400">{item.startDate} – {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}</span>
+              {formatDateRange(item, resume.language, 'education') && (<span className="text-xs text-zinc-400">{formatDateRange(item, resume.language, 'education')}</span>)}
             </div>
             <p className="text-sm text-zinc-600">
               {degreeField(item.degree, item.field)}
@@ -196,11 +196,7 @@ function CreativeSectionContent({ section, resume }: { section: any; resume: Res
           <div key={item.id} className="rounded-lg border border-zinc-100 p-4">
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: PRIMARY }}>{item.name}</h3>
-              {item.startDate && (
-                <span className="text-xs text-zinc-400">
-                  {item.startDate} - {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-                </span>
-              )}
+              {formatDateRange(item, resume.language, 'projects') && (<span className="text-xs text-zinc-400">{formatDateRange(item, resume.language, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-1 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (

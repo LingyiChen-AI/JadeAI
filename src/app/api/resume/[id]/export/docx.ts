@@ -11,6 +11,7 @@ import type {
   GitHubContent, QrCodesContent,
 } from '@/types/resume';
 import QRCode from 'qrcode';
+import { formatDateRange } from '@/lib/resume/date-display';
 import { type ResumeWithSections, getPersonalInfo, visibleSections, DEFAULT_THEME, safe } from './utils';
 
 // ─── Template style configuration ───────────────────────────
@@ -105,6 +106,7 @@ const TEMPLATE_STYLES: Record<string, TemplateStyle> = {
 // ─── Theme resolution ────────────────────────────────────────
 
 interface DocxTheme {
+  language?: string;
   primary: string;
   accent: string;
   secondary: string;
@@ -512,15 +514,13 @@ function buildSummary(c: SummaryContent, title: string, theme: DocxTheme): DocxC
 function buildWorkExperience(c: WorkExperienceContent, title: string, theme: DocxTheme): DocxChild[] {
   const res: DocxChild[] = [...sectionHeading(title, theme)];
   for (const item of c.items || []) {
-    const dateStr = item.current
-      ? `${safe(item.startDate)} - Present`
-      : `${safe(item.startDate)} - ${safe(item.endDate)}`;
+    const dateStr = formatDateRange(item, theme.language, 'work_experience');
 
     const itemChildren: DocxChild[] = [];
 
     itemChildren.push(twoColRow(
       [run(safe(item.position), theme, { bold: true, size: theme.h3Size, color: theme.primary })],
-      [run(dateStr, theme, { color: '71717a', size: theme.bodySize - 2 })],
+      dateStr ? [run(dateStr, theme, { color: '71717a', size: theme.bodySize - 2 })] : [],
     ));
 
     const companyParts = [safe(item.company)];
@@ -554,7 +554,7 @@ function buildWorkExperience(c: WorkExperienceContent, title: string, theme: Doc
 function buildEducation(c: EducationContent, title: string, theme: DocxTheme): DocxChild[] {
   const res: DocxChild[] = [...sectionHeading(title, theme)];
   for (const item of c.items || []) {
-    const dateStr = `${safe(item.startDate)} - ${safe(item.endDate)}`;
+    const dateStr = formatDateRange(item, theme.language, 'education');
     const itemChildren: DocxChild[] = [];
 
     itemChildren.push(new Paragraph({
@@ -567,7 +567,7 @@ function buildEducation(c: EducationContent, title: string, theme: DocxTheme): D
       spacing: { after: 40 },
     }));
 
-    itemChildren.push(new Paragraph({
+    if (dateStr) itemChildren.push(new Paragraph({
       children: [run(dateStr, theme, { color: '71717a', size: theme.bodySize - 2 })],
       spacing: { after: 40 },
     }));
@@ -607,14 +607,14 @@ function buildSkills(c: SkillsContent, title: string, theme: DocxTheme): DocxChi
 function buildProjects(c: ProjectsContent, title: string, theme: DocxTheme): DocxChild[] {
   const res: DocxChild[] = [...sectionHeading(title, theme)];
   for (const item of c.items || []) {
-    const dateStr = item.startDate ? `${item.startDate}${item.endDate ? ` - ${item.endDate}` : ''}` : '';
+    const dateStr = formatDateRange(item, theme.language, 'projects');
     const itemChildren: DocxChild[] = [];
 
     const nameRuns: TextRun[] = [run(safe(item.name), theme, { bold: true, size: theme.h3Size, color: theme.primary })];
     if (item.url) nameRuns.push(run(`  ${item.url}`, theme, { color: theme.accent, size: theme.bodySize - 2 }));
     itemChildren.push(twoColRow(
       nameRuns,
-      [run(dateStr, theme, { color: '71717a', size: theme.bodySize - 2 })],
+      dateStr ? [run(dateStr, theme, { color: '71717a', size: theme.bodySize - 2 })] : [],
     ));
 
     if (item.description) itemChildren.push(bodyPara(item.description, theme, { before: 40, after: 40 }));
@@ -1041,6 +1041,7 @@ function buildMainSection(section: Section, theme: DocxTheme, qrImages: Map<stri
 
 export async function generateDocxBuffer(resume: ResumeWithSections): Promise<Buffer> {
   const theme = resolveTheme(resume.themeConfig, resume.template);
+  theme.language = resume.language;
   const info = getPersonalInfo(resume);
   const sections = visibleSections(resume);
 

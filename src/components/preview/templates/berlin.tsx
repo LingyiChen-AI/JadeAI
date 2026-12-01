@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type {
   Resume,
   PersonalInfoContent,
@@ -94,7 +96,7 @@ function BerlinSectionContent({ section, lang }: { section: any; lang?: string }
           <div key={item.id} className="border-l-4 pl-4" style={{ borderColor: YELLOW }}>
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: TEXT }}>{item.position}</h3>
-              <span className="shrink-0 text-xs font-bold" style={{ color: BLUE }}>{item.startDate} &ndash; {item.endDate || (item.current ? (lang === 'zh' ? '至今' : 'Present') : '')}</span>
+              {formatDateRange(item, lang, 'work_experience') && (<span className="shrink-0 text-xs font-bold" style={{ color: BLUE }}>{formatDateRange(item, lang, 'work_experience')}</span>)}
             </div>
             {item.company && <p className="text-sm font-semibold" style={{ color: BLUE }}>{item.company}{item.location ? `, ${item.location}` : ''}</p>}
             {item.description && <p className="mt-1 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
@@ -128,7 +130,7 @@ function BerlinSectionContent({ section, lang }: { section: any; lang?: string }
           <div key={item.id} className="border-l-4 pl-4" style={{ borderColor: BLUE }}>
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: TEXT }}>{degreeField(item.degree, item.field)}</h3>
-              <span className="shrink-0 text-xs" style={{ color: BLUE }}>{item.startDate} &ndash; {item.endDate || (lang === 'zh' ? '至今' : 'Present')}</span>
+              {formatDateRange(item, lang, 'education') && (<span className="shrink-0 text-xs" style={{ color: BLUE }}>{formatDateRange(item, lang, 'education')}</span>)}
             </div>
             {item.institution && <p className="text-sm font-semibold" style={{ color: YELLOW }}>{item.institution}{item.location ? `, ${item.location}` : ''}</p>}
             {item.gpa && <p className="text-xs text-zinc-500">GPA: {item.gpa}</p>}
@@ -178,9 +180,7 @@ function BerlinSectionContent({ section, lang }: { section: any; lang?: string }
           <div key={item.id} className="border-l-4 pl-4" style={{ borderColor: YELLOW }}>
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: BLUE }}>{item.name}</h3>
-              {item.startDate && (
-                <span className="shrink-0 text-xs" style={{ color: BLUE }}>{item.startDate} {'\u2013'} {item.endDate || (lang === 'zh' ? '至今' : 'Present')}</span>
-              )}
+              {formatDateRange(item, lang, 'projects') && (<span className="shrink-0 text-xs" style={{ color: BLUE }}>{formatDateRange(item, lang, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-0.5 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (
