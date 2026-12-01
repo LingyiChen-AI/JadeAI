@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type {
   Resume,
   PersonalInfoContent,
@@ -92,7 +94,7 @@ function AcademicSectionContent({ section, resume }: { section: any; resume: Res
                 {item.company && <span className="text-sm text-zinc-600">, {item.company}</span>}
                 {item.location && <span className="text-sm text-zinc-500">, {item.location}</span>}
               </div>
-              <span className="shrink-0 text-xs text-zinc-500">{item.startDate} – {item.endDate || (item.current ? (resume.language === 'zh' ? '至今' : 'Present') : '')}</span>
+              {formatDateRange(item, resume.language, 'work_experience') && (<span className="shrink-0 text-xs text-zinc-500">{formatDateRange(item, resume.language, 'work_experience')}</span>)}
             </div>
             {item.description && <p className="mt-0.5 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (
@@ -122,7 +124,7 @@ function AcademicSectionContent({ section, resume }: { section: any; resume: Res
                 <span className="text-sm font-bold text-zinc-800">{item.degree}</span>
                 {item.field && <span className="text-sm text-zinc-600"> - {item.field}</span>}
               </div>
-              <span className="shrink-0 text-xs text-zinc-500">{item.startDate} – {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}</span>
+              {formatDateRange(item, resume.language, 'education') && (<span className="shrink-0 text-xs text-zinc-500">{formatDateRange(item, resume.language, 'education')}</span>)}
             </div>
             <p className="text-sm text-zinc-600">{item.institution}{item.location ? `, ${item.location}` : ''}</p>
             {item.gpa && <p className="text-xs text-zinc-500">GPA: {item.gpa}</p>}
@@ -164,11 +166,7 @@ function AcademicSectionContent({ section, resume }: { section: any; resume: Res
                 <span className="text-sm font-bold text-zinc-800">{item.name}</span>
                 {item.url && <span className="text-xs text-zinc-500 ml-1">[{item.url}]</span>}
               </div>
-              {item.startDate && (
-                <span className="shrink-0 text-xs text-zinc-500">
-                  {item.startDate} – {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-                </span>
-              )}
+              {formatDateRange(item, resume.language, 'projects') && (<span className="shrink-0 text-xs text-zinc-500">{formatDateRange(item, resume.language, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-0.5 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (

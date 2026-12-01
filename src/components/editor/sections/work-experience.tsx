@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { EditableText } from '../fields/editable-text';
+import { DateDisplayOption } from '../fields/date-display-option';
 import { EditableDate } from '../fields/editable-date';
 import { EditableRichText } from '../fields/editable-rich-text';
 import { EditableList } from '../fields/editable-list';
@@ -35,6 +36,7 @@ export function WorkExperienceSection({ section, onUpdate }: Props) {
       company: '',
       position: '',
       location: '',
+      dateDisplay: 'hidden',
       startDate: '',
       endDate: null,
       current: false,
@@ -89,6 +91,7 @@ export function WorkExperienceSection({ section, onUpdate }: Props) {
               <EditableDate label={t('startDate')} value={item.startDate} onChange={(v) => updateItem(index, { startDate: v })} />
               <EditableDate label={t('endDate')} value={item.endDate || ''} onChange={(v) => updateItem(index, { endDate: v || null, current: !v })} />
             </FieldWrapper>
+            <DateDisplayOption item={item} kind="work_experience" onChange={dateDisplay => updateItem(index, { dateDisplay })} />
             <EditableRichText label={t('description')} value={item.description} onChange={(v) => updateItem(index, { description: v })} />
             <EditableList label={t('technologies')} items={item.technologies || []} onChange={(v) => updateItem(index, { technologies: v })} />
             <EditableList label={t('highlights')} items={item.highlights} onChange={(v) => updateItem(index, { highlights: v })} />

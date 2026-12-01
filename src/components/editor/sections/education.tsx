@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { EditableText } from '../fields/editable-text';
+import { DateDisplayOption } from '../fields/date-display-option';
 import { EditableDate } from '../fields/editable-date';
 import { EditableList } from '../fields/editable-list';
 import { FieldWrapper } from '../fields/field-wrapper';
@@ -34,6 +35,7 @@ export function EducationSection({ section, onUpdate }: Props) {
       institution: '',
       degree: '',
       field: '',
+      dateDisplay: 'hidden',
       startDate: '',
       endDate: '',
       highlights: [],
@@ -89,6 +91,7 @@ export function EducationSection({ section, onUpdate }: Props) {
               <EditableDate label={t('startDate')} value={item.startDate} onChange={(v) => updateItem(index, { startDate: v })} />
               <EditableDate label={t('endDate')} value={item.endDate} onChange={(v) => updateItem(index, { endDate: v })} />
             </FieldWrapper>
+            <DateDisplayOption item={item} kind="education" onChange={dateDisplay => updateItem(index, { dateDisplay })} />
             <EditableList label={t('highlights')} items={item.highlights} onChange={(v) => updateItem(index, { highlights: v })} />
           </div>
         </div>

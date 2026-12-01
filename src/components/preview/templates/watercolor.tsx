@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type {
   Resume,
   PersonalInfoContent,
@@ -103,9 +105,7 @@ function WatercolorSectionContent({ section, lang }: { section: any; lang?: stri
           <div key={item.id} className="rounded-xl p-4" style={{ backgroundColor: `${WASH}` }}>
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: PRIMARY }}>{item.position}</h3>
-              <span className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white" style={{ background: `linear-gradient(135deg, ${ACCENT}, ${PRIMARY})` }}>
-                {item.startDate} - {item.endDate || (item.current ? (lang === 'zh' ? '至今' : 'Present') : '')}
-              </span>
+              {formatDateRange(item, lang, 'work_experience') && (<span className="shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold text-white" style={{ background: `linear-gradient(135deg, ${ACCENT}, ${PRIMARY})` }}>{formatDateRange(item, lang, 'work_experience')}</span>)}
             </div>
             {item.company && <p className="text-sm font-medium" style={{ color: ACCENT }}>{item.company}</p>}
             {item.description && <p className="mt-1 text-sm" style={{ color: TEXT }} dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
@@ -142,7 +142,7 @@ function WatercolorSectionContent({ section, lang }: { section: any; lang?: stri
           <div key={item.id} className="rounded-xl p-4" style={{ backgroundColor: WASH }}>
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: PRIMARY }}>{item.institution}</h3>
-              <span className="text-xs" style={{ color: TEXT }}>{item.startDate} - {item.endDate || (lang === 'zh' ? '至今' : 'Present')}</span>
+              {formatDateRange(item, lang, 'education') && (<span className="text-xs" style={{ color: TEXT }}>{formatDateRange(item, lang, 'education')}</span>)}
             </div>
             <p className="text-sm" style={{ color: TEXT_DARK }}>{degreeField(item.degree, item.field)}</p>
             {item.gpa && <p className="text-xs" style={{ color: ACCENT }}>GPA: {item.gpa}</p>}
@@ -194,11 +194,7 @@ function WatercolorSectionContent({ section, lang }: { section: any; lang?: stri
           <div key={item.id} className="rounded-xl p-4" style={{ backgroundColor: WASH }}>
             <div className="flex items-baseline justify-between">
               <h3 className="text-sm font-bold" style={{ color: PRIMARY }}>{item.name}</h3>
-              {item.startDate && (
-                <span className="text-xs" style={{ color: TEXT }}>
-                  {item.startDate} - {item.endDate || (lang === 'zh' ? '至今' : 'Present')}
-                </span>
-              )}
+              {formatDateRange(item, lang, 'projects') && (<span className="text-xs" style={{ color: TEXT }}>{formatDateRange(item, lang, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-0.5 text-sm" style={{ color: TEXT }} dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (

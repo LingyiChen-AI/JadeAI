@@ -20,7 +20,7 @@ describe('developer template education dates', () => {
   });
 
   it.each([
-    ['2020-09', '', '2020-09'],
+    ['2020-09', '', '2020-09 – 至今'],
     ['', '2024-06', '2024-06'],
     ['2020-09', '2024-06', '2020-09 – 2024-06'],
   ])('renders supplied education dates %s / %s', (startDate, endDate, expected) => {
@@ -32,8 +32,6 @@ describe('developer template education dates', () => {
     }];
     const html = buildDeveloperHtml(resume);
     expect(html).toContain(`>${expected}</span>`);
-    expect(html).not.toContain('至今');
-    expect(html).not.toContain('Present');
   });
 
   it('keeps 至今 for current work experience', () => {

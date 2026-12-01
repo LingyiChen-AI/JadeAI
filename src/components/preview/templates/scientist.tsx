@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type { Resume, PersonalInfoContent, SummaryContent, WorkExperienceContent, EducationContent, SkillsContent, ProjectsContent, CertificationsContent, LanguagesContent, GitHubContent, CustomContent } from '@/types/resume';
 import { AvatarImage } from '../avatar-image';
 import { degreeField, isSectionEmpty, md } from '../utils';
@@ -97,9 +99,7 @@ function ScientistSectionContent({ section, resume }: { section: any; resume: Re
                 <span className="ml-1.5 text-sm font-bold" style={{ color: PRIMARY }}>{item.position}</span>
                 {item.company && <span className="text-sm" style={{ color: MUTED }}>, {item.company}</span>}
               </div>
-              <span className="shrink-0 text-xs" style={{ color: MUTED }}>
-                {item.startDate} - {item.endDate || (item.current ? (resume.language === 'zh' ? '至今' : 'Present') : '')}
-              </span>
+              {formatDateRange(item, resume.language, 'work_experience') && (<span className="shrink-0 text-xs" style={{ color: MUTED }}>{formatDateRange(item, resume.language, 'work_experience')}</span>)}
             </div>
             {item.description && <p className="mt-1 pl-6 text-sm" style={{ color: BODY_TEXT }} dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (
@@ -134,9 +134,7 @@ function ScientistSectionContent({ section, resume }: { section: any; resume: Re
                 </span>
                 {item.institution && <span className="text-sm" style={{ color: MUTED }}>, {item.institution}</span>}
               </div>
-              <span className="shrink-0 text-xs" style={{ color: MUTED }}>
-                {item.startDate} - {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-              </span>
+              {formatDateRange(item, resume.language, 'education') && (<span className="shrink-0 text-xs" style={{ color: MUTED }}>{formatDateRange(item, resume.language, 'education')}</span>)}
             </div>
             {item.gpa && <p className="pl-6 text-xs" style={{ color: MUTED }}>GPA: {item.gpa}</p>}
             {item.highlights?.length > 0 && (
@@ -178,11 +176,7 @@ function ScientistSectionContent({ section, resume }: { section: any; resume: Re
                 <span className="text-xs font-bold" style={{ color: ACCENT }}>[{idx + 1}]</span>
                 <span className="ml-1.5 text-sm font-bold" style={{ color: PRIMARY }}>{item.name}</span>
               </div>
-              {item.startDate && (
-                <span className="shrink-0 text-xs" style={{ color: MUTED }}>
-                  {item.startDate} - {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-                </span>
-              )}
+              {formatDateRange(item, resume.language, 'projects') && (<span className="shrink-0 text-xs" style={{ color: MUTED }}>{formatDateRange(item, resume.language, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-1 pl-6 text-sm" style={{ color: BODY_TEXT }} dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && (

@@ -19,17 +19,17 @@ describe('DeveloperTemplate education dates', () => {
     expect(html).not.toContain('Present');
   });
 
-  it('shows a single supplied education date without inferring an end date', () => {
+  it('hides a start-only education date when explicitly hidden', () => {
     const resume = pdfResumeFixture('developer', 3);
     resume.sections = [{
       id: 'education-1', resumeId: resume.id, type: 'education', title: '教育背景', sortOrder: 0, visible: true,
-      content: { items: [{ id: 'education-1', institution: '韶关学院', degree: '本科', field: '计算机科学与技术', startDate: '2020-09' }] },
+      content: { items: [{ id: 'education-1', institution: '韶关学院', degree: '本科', field: '计算机科学与技术', startDate: '2020-09', dateDisplay: 'hidden' }] },
       createdAt: new Date(0), updatedAt: new Date(0),
     }];
 
     const html = renderToStaticMarkup(<DeveloperTemplate resume={resume} />);
 
-    expect(html).toContain('2020-09');
+    expect(html).not.toContain('2020-09');
     expect(html).not.toContain('至今');
     expect(html).not.toContain('Present');
   });
