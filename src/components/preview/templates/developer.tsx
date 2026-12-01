@@ -120,7 +120,9 @@ function DeveloperSectionContent({ section, resume }: { section: any; resume: Re
                 <span className="text-sm font-bold" style={{ color: DARK }}>{degreeField(item.degree, item.field)}</span>
                 {item.institution && <span className="text-sm text-zinc-500"> — {item.institution}</span>}
               </div>
-              <span className="shrink-0 text-xs text-zinc-400">{item.startDate} – {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}</span>
+              {(item.startDate || item.endDate) && (
+                <span className="shrink-0 text-xs text-zinc-400">{[item.startDate, item.endDate].filter(Boolean).join(' – ')}</span>
+              )}
             </div>
             {item.gpa && <p className="text-sm text-zinc-500">GPA: {item.gpa}</p>}
             {item.highlights?.length > 0 && (
