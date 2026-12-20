@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { resumeRepository } from '@/lib/db/repositories/resume.repository';
 import { resolveUser, getUserIdFromRequest } from '@/lib/auth/helpers';
 import { DEFAULT_SECTIONS } from '@/lib/constants';
+import { readJsonBody, RequestBodyError } from '@/lib/http/read-json-body';
 
 export async function GET(request: NextRequest) {
   try {
@@ -27,7 +28,14 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body = await request.json();
+    // 简历 JSON（含 sections）可能接近 MiB 级，限制 2 MiB
+    const body = (await readJsonBody(request, { maxBytes: 2 * 1024 * 1024 })) as {
+      title?: string;
+      template?: string;
+      language?: string;
+      themeConfig?: Record<string, unknown>;
+      sections?: Array<{ type: string; title: string; visible?: boolean; content?: unknown }>;
+    };
     const { title, template, language, sections, themeConfig } = body;
 
     const resume = await resumeRepository.create({
@@ -86,6 +94,9 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ error: 'Failed to create resume' }, { status: 500 });
   } catch (error) {
+    if (error instanceof RequestBodyError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error('POST /api/resume error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
