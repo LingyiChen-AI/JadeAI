@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { resumeRepository } from '@/lib/db/repositories/resume.repository';
 import { shareRepository } from '@/lib/db/repositories/share.repository';
 import { hashPassword } from '@/lib/utils/share';
+import { filterHiddenSections } from '@/lib/share/public-resume';
 
 export async function GET(
   request: NextRequest,
@@ -43,7 +44,7 @@ export async function GET(
       }
 
       const { userId, sharePassword, ...publicResume } = resume;
-      return NextResponse.json(publicResume);
+      return NextResponse.json(filterHiddenSections(publicResume));
     }
 
     // 2. Fallback to legacy resumes.shareToken
@@ -75,7 +76,7 @@ export async function GET(
     await resumeRepository.incrementViewCount(resume.id);
 
     const { userId, sharePassword, ...publicResume } = resume;
-    return NextResponse.json(publicResume);
+    return NextResponse.json(filterHiddenSections(publicResume));
   } catch (error) {
     console.error('GET /api/share/[token] error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
