@@ -3,6 +3,7 @@ import { resumeRepository } from '@/lib/db/repositories/resume.repository';
 import { shareRepository } from '@/lib/db/repositories/share.repository';
 import { resolveUser, getUserIdFromRequest } from '@/lib/auth/helpers';
 import { hashPassword } from '@/lib/utils/share';
+import { readJsonBody, RequestBodyError } from '@/lib/http/read-json-body';
 
 export async function PATCH(
   request: NextRequest,
@@ -26,12 +27,12 @@ export async function PATCH(
       return NextResponse.json({ error: 'Not found' }, { status: 404 });
     }
 
-    const body = await request.json().catch(() => ({}));
-    const { label, password, isActive } = body as {
+    const body = ((await readJsonBody(request, { maxBytes: 8 * 1024, allowEmpty: true })) ?? {}) as {
       label?: string;
       password?: string | null;
       isActive?: boolean;
     };
+    const { label, password, isActive } = body;
 
     const updates: { label?: string; password?: string | null; isActive?: boolean } = {};
     if (label !== undefined) updates.label = label;
@@ -48,6 +49,9 @@ export async function PATCH(
       password: undefined,
     });
   } catch (error) {
+    if (error instanceof RequestBodyError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error('PATCH /api/resume/[id]/shares/[shareId] error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
