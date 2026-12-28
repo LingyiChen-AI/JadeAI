@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resumeRepository } from '@/lib/db/repositories/resume.repository';
 import { resolveUser, getUserIdFromRequest } from '@/lib/auth/helpers';
+import { readJsonBody, RequestBodyError } from '@/lib/http/read-json-body';
 
 export async function GET(
   request: NextRequest,
@@ -49,7 +50,20 @@ export async function PUT(
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    const body = await request.json();
+    // 简历保存含全部 sections，限制 2 MiB
+    const body = (await readJsonBody(request, { maxBytes: 2 * 1024 * 1024 })) as {
+      title?: string;
+      template?: string;
+      themeConfig?: Record<string, unknown>;
+      sections?: Array<{
+        id: string;
+        type: string;
+        title: string;
+        sortOrder: number;
+        visible?: boolean;
+        content?: unknown;
+      }>;
+    };
     const { title, template, themeConfig, sections } = body;
 
     // Update resume metadata
@@ -101,6 +115,9 @@ export async function PUT(
     const updated = await resumeRepository.findById(id);
     return NextResponse.json(updated);
   } catch (error) {
+    if (error instanceof RequestBodyError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error('PUT /api/resume/[id] error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

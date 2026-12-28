@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resolveUser, getUserIdFromRequest } from '@/lib/auth/helpers';
 import { userRepository } from '@/lib/db/repositories/user.repository';
+import { readJsonBody, RequestBodyError } from '@/lib/http/read-json-body';
 
 export async function GET(request: NextRequest) {
   try {
@@ -25,7 +26,8 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const body = await request.json();
+    // 设置含 baseURL/模型等字符串，限制 64 KiB 足够
+    const body = (await readJsonBody(request, { maxBytes: 64 * 1024 })) as Record<string, unknown>;
 
     // Only allow known settings keys (exclude sensitive data like API keys)
     const allowedKeys = ['aiProvider', 'aiBaseURL', 'aiModel', 'autoSave', 'autoSaveInterval'];
@@ -39,6 +41,9 @@ export async function PUT(request: NextRequest) {
     const settings = await userRepository.updateSettings(user.id, filtered);
     return NextResponse.json(settings);
   } catch (error) {
+    if (error instanceof RequestBodyError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
+    }
     console.error('PUT /api/user/settings error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }

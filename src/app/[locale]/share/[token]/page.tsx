@@ -28,11 +28,15 @@ export default function SharePage({ params }: { params: Promise<{ token: string 
     setPasswordError(false);
 
     try {
-      const url = pwd
-        ? `/api/share/${token}?password=${encodeURIComponent(pwd)}`
-        : `/api/share/${token}`;
-
-      const res = await fetch(url);
+      // Passwords travel in the POST body, never the URL: query strings end up
+      // in browser history, access logs and proxy logs.
+      const res = pwd
+        ? await fetch(`/api/share/${token}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pwd }),
+          })
+        : await fetch(`/api/share/${token}`);
 
       if (res.status === 404 || res.status === 403) {
         setNotFound(true);
