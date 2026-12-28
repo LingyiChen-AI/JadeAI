@@ -1,5 +1,7 @@
 'use client';
 
+import { formatDateRange } from '@/lib/resume/date-display';
+
 import type { Resume, PersonalInfoContent, SummaryContent, WorkExperienceContent, EducationContent, SkillsContent, ProjectsContent, CertificationsContent, LanguagesContent, CustomContent, GitHubContent } from '@/types/resume';
 import { degreeField, isSectionEmpty, md } from '../utils';
 import { AvatarImage } from '../avatar-image';
@@ -78,7 +80,7 @@ function FormalSectionContent({ section, resume }: { section: any; resume: Resum
                 {item.company && <span className="text-sm text-zinc-600">, {item.company}</span>}
                 {item.location && <span className="text-sm text-zinc-400"> ({item.location})</span>}
               </div>
-              <span className="shrink-0 text-xs italic text-zinc-400">{item.startDate} – {item.endDate || (item.current ? (resume.language === 'zh' ? '至今' : 'Present') : '')}</span>
+              {formatDateRange(item, resume.language, 'work_experience') && (<span className="shrink-0 text-xs italic text-zinc-400">{formatDateRange(item, resume.language, 'work_experience')}</span>)}
             </div>
             {item.description && <p className="mt-1 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && <p className="mt-0.5 text-xs text-zinc-400">{resume.language === 'zh' ? '技术栈' : 'Tech'}: {item.technologies.join(', ')}</p>}
@@ -103,7 +105,7 @@ function FormalSectionContent({ section, resume }: { section: any; resume: Resum
                 <span className="text-sm font-bold" style={{ color: DARK_GREEN }}>{item.institution}</span>
                 {item.location && <span className="text-sm text-zinc-400"> ({item.location})</span>}
               </div>
-              <span className="shrink-0 text-xs italic text-zinc-400">{item.startDate} – {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}</span>
+              {formatDateRange(item, resume.language, 'education') && (<span className="shrink-0 text-xs italic text-zinc-400">{formatDateRange(item, resume.language, 'education')}</span>)}
             </div>
             <p className="text-sm text-zinc-600">{degreeField(item.degree, item.field)}</p>
             {item.gpa && <p className="text-xs text-zinc-500">GPA: {item.gpa}</p>}
@@ -139,11 +141,7 @@ function FormalSectionContent({ section, resume }: { section: any; resume: Resum
           <div key={item.id}>
             <div className="flex items-baseline justify-between">
               <span className="text-sm font-bold" style={{ color: DARK_GREEN }}>{item.name}</span>
-              {item.startDate && (
-                <span className="shrink-0 text-xs italic text-zinc-400">
-                  {item.startDate} – {item.endDate || (resume.language === 'zh' ? '至今' : 'Present')}
-                </span>
-              )}
+              {formatDateRange(item, resume.language, 'projects') && (<span className="shrink-0 text-xs italic text-zinc-400">{formatDateRange(item, resume.language, 'projects')}</span>)}
             </div>
             {item.description && <p className="mt-1 text-sm text-zinc-600" dangerouslySetInnerHTML={{ __html: md(item.description) }} />}
             {item.technologies?.length > 0 && <p className="mt-0.5 text-xs text-zinc-400">{resume.language === 'zh' ? '技术栈' : 'Tech'}: {item.technologies.join(', ')}</p>}

@@ -1,3 +1,4 @@
+import { formatDateRange } from '@/lib/resume/date-display';
 import type {
   PersonalInfoContent,
   WorkExperienceContent,
@@ -54,8 +55,8 @@ export function generatePlainText(resume: ResumeWithSections): string {
         lines.push(`== ${section.title} ==`);
         for (const item of work.items || []) {
           lines.push(`- ${safe(item.position)} at ${safe(item.company)}`);
-          const dateRange = item.current ? `${safe(item.startDate)} - Present` : `${safe(item.startDate)} - ${safe(item.endDate)}`;
-          lines.push(`  ${dateRange}${item.location ? ` | ${item.location}` : ''}`);
+          const dateRange = [formatDateRange(item, resume.language, 'work_experience'), item.location].filter(Boolean).join(' | ');
+          if (dateRange) lines.push(`  ${dateRange}`);
           if (item.description) lines.push(`  ${item.description}`);
           for (const h of item.highlights || []) {
             if (h) lines.push(`  * ${h}`);
@@ -69,7 +70,8 @@ export function generatePlainText(resume: ResumeWithSections): string {
         lines.push(`== ${section.title} ==`);
         for (const item of edu.items || []) {
           lines.push(`- ${safe(item.degree)} in ${safe(item.field)}, ${safe(item.institution)}`);
-          lines.push(`  ${safe(item.startDate)} - ${safe(item.endDate)}${item.location ? ` | ${item.location}` : ''}`);
+          const dateRange = [formatDateRange(item, resume.language, 'education'), item.location].filter(Boolean).join(' | ');
+          if (dateRange) lines.push(`  ${dateRange}`);
           if (item.gpa) lines.push(`  GPA: ${item.gpa}`);
           for (const h of item.highlights || []) {
             if (h) lines.push(`  * ${h}`);
@@ -92,9 +94,8 @@ export function generatePlainText(resume: ResumeWithSections): string {
         lines.push(`== ${section.title} ==`);
         for (const item of projects.items || []) {
           lines.push(`- ${safe(item.name)}${item.url ? ` (${item.url})` : ''}`);
-          if (item.startDate) {
-            lines.push(`  ${item.startDate}${item.endDate ? ` - ${item.endDate}` : ''}`);
-          }
+          const dateRange = formatDateRange(item, resume.language, 'projects');
+          if (dateRange) lines.push(`  ${dateRange}`);
           if (item.description) lines.push(`  ${item.description}`);
           if (item.technologies?.length) lines.push(`  Technologies: ${item.technologies.join(', ')}`);
           for (const h of item.highlights || []) {

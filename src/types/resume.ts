@@ -39,6 +39,7 @@ export interface WorkExperienceItem {
   company: string;
   position: string;
   location?: string;
+  dateDisplay?: 'present' | 'hidden';
   startDate: string;
   endDate: string | null;
   current: boolean;
@@ -57,6 +58,7 @@ export interface EducationItem {
   degree: string;
   field: string;
   location?: string;
+  dateDisplay?: 'present' | 'hidden';
   startDate: string;
   endDate: string;
   gpa?: string;
@@ -81,6 +83,7 @@ export interface ProjectItem {
   id: string;
   name: string;
   url?: string;
+  dateDisplay?: 'present' | 'hidden';
   startDate?: string;
   endDate?: string;
   description: string;
