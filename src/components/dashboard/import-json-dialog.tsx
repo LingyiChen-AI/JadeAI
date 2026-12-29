@@ -12,6 +12,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { LANGUAGE_OPTIONS } from '@/components/ui/language-select';
 import {
   Upload,
   Loader2,
@@ -107,6 +108,7 @@ export function ImportJsonDialog({ open, onOpenChange }: ImportJsonDialogProps) 
         body: JSON.stringify({
           title: data.title || 'Imported Resume',
           template: data.template || 'classic',
+          language: LANGUAGE_OPTIONS.some(({ value }) => value === data.language) ? data.language : undefined,
           themeConfig: data.themeConfig,
           sections: data.sections,
         }),
